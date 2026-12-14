@@ -3,9 +3,9 @@
 .perspective button[aria-pressed=true]{background:#113c36;color:#ffdfa6}
 .rintro .perspective{margin-inline:0}
 .drawing,.region,.panorama{--dx:0px;--dy:0px}
-.relief .drawing .plane{transform:translate(calc(var(--dx)*var(--level)),calc((var(--dy) - 14px)*var(--level)))}
-.relief .drawing svg{filter:drop-shadow(1px 6px 3px #0d31242b)}
-.relief .drawing .copper{stroke-width:3.5}
+
+
+
 .region{position:relative;overflow:clip;padding-top:12px;text-align:center;margin:0 auto 20px}
 .region .geo{display:block;overflow:visible;margin:auto;width:min(100%,500px);max-height:50svh}
 .region .base,.region .slice,.region .mapkey{display:none}
@@ -39,7 +39,7 @@
 }
 @media(max-width:960px){.scenery{position:relative}}
 @media(prefers-reduced-motion:no-preference){
- .plane,.woodcut>g,.region .geo,.region .face,.region .slice,.region text{transition:transform .62s cubic-bezier(.2,.65,.3,1),fill .4s}
+ .woodcut>g,.region .geo,.region .face,.region .slice,.region text{transition:transform .62s cubic-bezier(.2,.65,.3,1),fill .4s}
  .relief .flight path{animation:cross-valley 13s ease-in-out both}
  @keyframes cross-valley{from{transform:translate(-138px,-12px)}to{transform:translate(116px,5px)}}
 }
@@ -48,26 +48,4 @@
 
 
 @media(max-width:540px){.region .geo{width:94%}}
-
-/* Living Line plates. Paper, engraved lines, then the raised copper detail. */
-.engraving{--rim:#fffdf0;--low:#c2d0bd;--glint:#f9f5d8;--shade:#8bb09f;--cast:#17332d36}
-.engraving.reverse{--rim:#27594e;--low:#082928;--glint:#35695b;--shade:#092e2c;--cast:#00191588}
-.engraving .paper,.engraving .backing,.engraving .rim{pointer-events:none;display:none}
-.relief .engraving :is(.paper,.backing,.rim){display:block;stroke:none}
-.relief .engraving .paper{fill:url(#paper-wash)}
-.relief .engraving .backing{fill:var(--low);filter:drop-shadow(3px 7px 7px var(--cast))}
-.relief .engraving .rim{stroke:var(--rim);stroke-width:2}
-.relief .engraving svg{filter:none}
-.relief .engraving .plane{transform:translate(calc((var(--dx) + 2px)*var(--level)),calc((var(--dy) - 8px)*var(--level)))}
-.relief .engraving .plane:is(.span-bridge,.lens,.pointer,.palm,.leaf),.relief .engraving .shelf{filter:drop-shadow(1px 4px 2px var(--cast))}
-.relief .engraving .shelf,.relief .engraving .lens circle:not(.halo,.seed){fill:url(#ink-wash)}
-.relief .engraving .lens circle:not(.halo,.seed){fill-opacity:.19}
-.relief .engraving .palm path:first-child,.relief .engraving .leaf path:nth-child(5),.relief .engraving .fin path:first-child{fill:url(#ink-wash)}
-.relief .engraving .voice path:nth-child(5){stroke:var(--accent);stroke-width:2}
-.relief .engraving .seed{filter:drop-shadow(1px 2px 1px var(--cast))}
-.relief .engraving[data-plate=story] .plane,.relief .engraving[data-plate=edition] .plane,.relief .engraving[data-plate=ngo] .plane,.relief .engraving[data-plate=researchers] .plane{filter:drop-shadow(0 3px 1px var(--cast))}
-.relief .engraving .thread-plane:has(.highlight){filter:drop-shadow(0 4px 2px var(--cast))}
-@media(prefers-reduced-motion:no-preference){
- .relief .engraving svg{transform:perspective(1150px) rotateX(calc(4deg + var(--pitch,0deg))) rotateY(var(--yaw,0deg));transition:transform .64s ease-out}
-}
 

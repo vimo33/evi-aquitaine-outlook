@@ -53,3 +53,18 @@
  #place .locator-art img{max-width:none}
  #place .locator-art i{width:clamp(14px,1.3vw,22px);height:auto;aspect-ratio:1}
 }
+
+/* One line weight, with copper reserved for the observation or return. */
+.drawing:is([data-plate=story],[data-plate=support]) .frame{display:none}
+.drawing .graticule{stroke-width:.9;opacity:.34}
+.drawing .coasts{stroke-width:1.65;fill:var(--ground)}
+.drawing .signal-path,.drawing .observer-ring,.drawing .sun,.drawing .watermark,.drawing .returning{stroke:var(--accent)}
+.drawing .signal-path{stroke-width:1.4}
+.drawing .observer-ring{stroke-width:1.2}
+.drawing .eyelid{stroke-width:1;stroke-opacity:.56}
+.drawing .star{fill:var(--paint);stroke:none}
+.drawing .watermark,.drawing .returning{stroke-width:2.6}
+.drawing .stream{stroke-width:1.2}
+.drawing[data-plate=support] svg{aspect-ratio:384/330}
+.drawing[data-plate=story] svg{max-width:640px}
+

@@ -35,7 +35,10 @@
  }
  const roots=id==='participate'?groups.flatMap(g=>all(':scope > g',g).slice(0,3)):[]
  const play={
-  story(){ripple(paths);trace(paths[15],5700,700)},
+  story(){
+   all('.signal-path').forEach((p,i)=>draw(p,2050,i*680))
+   all('.observer-ring').forEach((c,i)=>motion(c,{r:['4px','12px','6px'],opacity:[.25,1,.65]},2100,i*680))
+  },
   map(){const contour=paths[4];contour.setAttribute('pathLength','1');motion(contour,{strokeDasharray:['1 0','.72 .28','1 0'],strokeDashoffset:['-.1','-.1','-.1']},5800);trace(copper,5100,600)},
   outlook(){ripple(paths.slice(0,19));draw(paths[33],5450);trace(paths[33],5200)},
   participate(){roots.forEach((r,i)=>trace(r.querySelector('path'),3300,665*i))},
@@ -43,7 +46,12 @@
   residents(){all(':scope > g > g').forEach((g,i)=>motion(g,{opacity:[0,1]},2900,i*3150))},
   researchers(){paths.slice(0,17).forEach((p,i)=>trace(p,4900,i*92))},
   authorities(){draw(copper,4100);ripple(paths.slice(-11))},
-  support(){draw(copper,2950);groups.slice(-2).forEach((g,i)=>all('path',g).forEach(p=>motion(p,{transform:['scale(0)','scale(1)']},3700,2700-1300*i)))},
+  support(){
+   const levels=all('.watermark')
+   draw(levels[0],1300);draw(all('.returning')[0],2400,1150)
+   draw(levels[1],1550,3450)
+   all('.stream').forEach((p,i)=>motion(p,{opacity:[.2,1,.42,1]},2350,i<8?i*115:3050+i*80))
+  },
   edition(){trace(paths[19],4700,850,false,true)},
   method(){paths.slice(0,23).forEach((p,i)=>{if(i!==11)motion(p,{opacity:[1,.23,.23,1]},6400)});trace(paths[11],5900)},
   standard(){draw(copper,6100)},
