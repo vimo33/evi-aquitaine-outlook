@@ -1,6 +1,6 @@
 'use strict'
 ;(()=>{
- const page=location.pathname.split('/').pop().split('.')[0]
+ const page=location.pathname.split('/').pop().split('.')[0].replace(/^index$/,'story')||'story'
  const nav=[['outlook','Outlook'],['map','Atlas'],['network','Network'],['forum','Forum'],['participate','Take part'],['about','About']]
  const link=([file,name])=>'<a href="'+file+'.html"'+(file===page?' aria-current="page"':'')+'>'+name+'</a>'
  const SVG='http://www.w3.org/2000/svg'
@@ -26,7 +26,9 @@
  const brand=study?'<a class="brand" href="story.html" data-product=""></a>':'<a class="brand" href="story.html"><svg class="tides"></svg><span>Earth Voice</span></a>'
  const top=document.querySelector('header')
  top.className='mast'
- top.innerHTML=brand+'<nav id="nav">'+nav.map(link).join('')+'</nav><a class="give" href="support.html">Support the pilot ↗</a><button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>'
+ const mobile=matchMedia('(max-width: 1050px)')
+ top.innerHTML=brand+'<button type="button" id="menu" aria-controls="nav" aria-expanded="false"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button><nav id="nav" aria-label="Primary"><a class="mobile-nav" href="story.html"'+(page==='story'?' aria-current="page"':'')+'>Home</a>'+nav.map(link).join('')+'<a class="mobile-nav mobile-support" href="support.html"'+(page==='support'?' aria-current="page"':'')+'>Support the pilot</a></nav><div class="menu-backdrop" aria-hidden="true"></div><a class="give" href="support.html">Support the pilot ↗</a>'
+
  const foot=document.querySelector('footer')
  const credits=[...foot.querySelectorAll('#wide,#detail')]
  const groups=[
@@ -39,16 +41,27 @@
  const menu=document.querySelector('#menu')
  function expand(yes){
   menu.setAttribute('aria-expanded',yes)
-  menu.textContent=yes?'Close':'Menu'
+  menu.querySelector('.menu-label').textContent=yes?'Close':'Menu'
   top.classList.toggle('expanded',yes)
  }
- menu.onclick=()=>{
-  expand(!top.classList.contains('expanded'))
-  if(top.classList.contains('expanded'))top.querySelector('nav a').focus()
- }
- top.addEventListener('focusout',e=>{if(!top.contains(e.relatedTarget))expand(false)})
- document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('#review').open=false;if(e.key==='Escape'&&top.classList.contains('expanded')){expand(false);menu.focus()}})
- document.addEventListener('click',e=>{if(!top.contains(e.target))expand(false)})
+ menu.onclick=()=>expand(menu.getAttribute('aria-expanded')==='false')
+ mobile.addEventListener('change',()=>expand(false))
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return
+  const review=document.querySelector('#review')
+  if(review)review.open=false
+  if(top.classList.contains('expanded')){expand(false);menu.focus()}
+ })
+ top.querySelector('.menu-backdrop').onclick=()=>{expand(false);menu.focus()}
+ const primaryNav=top.querySelector('#nav')
+ for(const a of primaryNav.querySelectorAll('a'))a.insertAdjacentHTML('beforeend','<span class="nav-arrow" aria-hidden="true">→</span>')
+ addEventListener('pageshow',()=>expand(false))
+ top.addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||!top.classList.contains('expanded'))return
+  const first=top.querySelector('.brand'),last=primaryNav.lastElementChild
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ })
  function solid(){top.classList.toggle('solid',page!=='story'||scrollY>36)}
  solid();addEventListener('scroll',solid,{passive:true})
  const type=document.documentElement
