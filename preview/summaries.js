@@ -12,7 +12,7 @@ const intro = document.getElementById('public-perspective');
 const board = document.getElementById('public-assessments');
 const prompts = new Map();
 
-for (const {id, name, summary, concern, outlook, confidence} of reports) {
+for (const {id, name, summary, concern, outlook, confidence, detail_url} of reports) {
   const card = node('article', '', 'connection');
   const levels = node('dl', '', 'rating-strip');
   for (const [key, value] of [['Assessment', concern], ['June outlook', outlook], ['Confidence', confidence]]) {
@@ -26,7 +26,10 @@ for (const {id, name, summary, concern, outlook, confidence} of reports) {
   }
   const prompt = node('p', '', 'evidence-meta');
   prompts.set(id, prompt);
-  card.append(node('h3', name), levels, node('p', summary), prompt);
+  const link = node('a', 'Read full assessment →', 'full-report-link');
+  link.href = detail_url;
+  link.setAttribute('aria-label', `Read the full ${name} assessment`);
+  card.append(node('h3', name), levels, node('p', summary), prompt, link);
   board.append(card);
 }
 

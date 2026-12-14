@@ -62,6 +62,21 @@
 }
 .evi-graph-paths { padding: 1rem; border-left: 1px solid var(--g-line); }
 .evi-graph-paths h3 { font-size: 1rem; margin: 0 0 .6rem; }
+.evi-graph-paths .evi-graph-monitor-heading { margin-top: 1.25rem; }
+.evi-graph-monitor { z-index: 1; }
+.evi-monitor-dot {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  background: #e0f1fa;
+  border: 1px solid #226786;
+  border-radius: 5px;
+  color: #174a63;
+  font: 750 .66rem/1 system-ui, sans-serif;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.evi-graph-monitor:is(:hover,:focus-visible) .evi-monitor-dot { background: #b5e3f5; }
 .evi-graph-path, .evi-graph-dialog-links button {
   background: transparent;
   color: var(--g-ink);

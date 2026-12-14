@@ -2,7 +2,7 @@
   const root = document.querySelector('[data-evi-graph]');
   if (!root) return;
 
-  const { reports, dependencies, evidence } = window.eviPilot;
+  const { reports, dependencies, evidence, monitoring = [] } = window.eviPilot;
   const names = new Map(reports.map((report) => [report.id, report.name]));
   const reportsById = new Map(reports.map((report) => [report.id, report]));
   const W = 860;
@@ -19,6 +19,18 @@
   const horizontalExtent = Math.max(...layout.nodes.map((n) => Math.abs(n.x - W / 2) + n.r));
   const spread = Math.min(1.55, (W / 2 - 90) / horizontalExtent);
   for (const point of layout.nodes) point.x = W / 2 + (point.x - W / 2) * spread;
+  const monitoringPoints = monitoring.map((record) => {
+    const parent = layout.byId.get(record.parent_pillar);
+    const dx = parent.x - W / 2;
+    const dy = parent.y - H / 2;
+    const distance = Math.hypot(dx, dy) || 1;
+    const offset = parent.r + 77;
+    return {
+      record, parent,
+      x: Math.max(36, Math.min(W - 36, parent.x + dx / distance * offset)),
+      y: Math.max(35, Math.min(H - 24, parent.y + dy / distance * offset + (dy > 0 ? 28 : 0))),
+    };
+  });
 
   function node(tag, text = '', className = '') {
     const el = document.createElement(tag);
@@ -52,7 +64,14 @@
     const levels = new Set(reports.map((report) => report.concern));
     for (const level of ['Critical', 'High', 'Moderate', 'Low']) {
       if (!levels.has(level)) continue;
-      legend.append(node('span', '', `legend-${level.toLowerCase()}`), document.createTextNode(`${level} concern`));
+      const item = node('span', '', 'legend-item');
+      item.append(node('span', '', `legend-${level.toLowerCase()}`), document.createTextNode(`${level} concern`));
+      legend.append(item);
+    }
+    if (monitoring.length) {
+      const item = node('span', '', 'legend-item');
+      item.append(node('span', '', 'legend-monitoring'), document.createTextNode('Proposed monitoring'));
+      legend.append(item);
     }
   }
 
@@ -93,28 +112,27 @@
     body.append(ratings);
     const description = report.summary || report.sections?.Assessment.split(/\n\s*\n/)[1];
     if (description) body.append(node('p', description, 'evi-graph-overview'));
+    if (report.detail_url || report.pdf) {
+      const link = node('a', report.detail_url ? 'Read the full assessment →' : 'Read the pillar PDF ↗', 'evi-graph-pdf');
+      link.href = report.detail_url || report.pdf;
+      body.append(link);
+    }
+    const localMonitoring = monitoring.filter((record) => record.parent_pillar === id);
+    if (localMonitoring.length) {
+      const choices = node('div', '', 'evi-graph-dialog-links');
+      for (const record of localMonitoring) choices.append(button(record.name, () => openMonitoring(record)));
+      body.append(node('h3', 'Proposed monitoring'), choices);
+    }
     const related = dependencies.filter((edge) => edge.originating_pillar === id || edge.connected_pillars.includes(id));
     body.append(node('h3', 'Related pathways'));
     const paths = node('div', '', 'evi-graph-dialog-links');
     for (const edge of related) paths.append(button(label(edge), () => openEdge(edge)));
     body.append(paths);
-    if (report.pdf) {
-      const link = node('a', 'Read the pillar PDF ↗', 'evi-graph-pdf');
-      link.href = report.pdf;
-      body.append(link);
-    }
   }
 
-  function openEdge(edge) {
-    openDialog(`Relationship ${edge.dependency_id}`, label(edge));
-    body.append(
-      article('Pathway', edge.pathway),
-      article('What the evidence supports', edge.evidence_status),
-      article('Where', edge.geography),
-      article('What to check next', edge.next_test),
-    );
+  function appendSources(ids) {
     const sourceList = node('ul', '', 'evi-graph-sources');
-    for (const id of edge.evidence_ids) {
+    for (const id of ids) {
       const record = evidence[id];
       if (!record || !/^https?:\/\//i.test(record.source_url)) continue;
       const item = node('li');
@@ -126,6 +144,37 @@
       sourceList.append(item);
     }
     if (sourceList.childElementCount) body.append(node('h3', 'Original sources'), sourceList);
+  }
+
+  function openMonitoring(record) {
+    openDialog(`Proposed monitoring · ${record.node_id}`, record.name);
+    body.append(
+      node('p', record.status, 'evi-graph-kicker'),
+      article('Where', record.location),
+      article('What to track', record.recurring_question),
+      article('When to check', record.check_frequency),
+      article('When to escalate', record.escalation_trigger),
+    );
+    const inputs = node('ul', '', 'evi-graph-sources');
+    for (const input of record.potential_evidence) inputs.append(node('li', input));
+    body.append(node('h3', 'Candidate evidence'), inputs);
+    appendSources(record.pilot_evidence_ids);
+    const choices = node('div', '', 'evi-graph-dialog-links');
+    for (const id of [record.parent_pillar, ...record.connected_pillars]) {
+      choices.append(button(`Open ${names.get(id)}`, () => openPillar(id)));
+    }
+    body.append(choices);
+  }
+
+  function openEdge(edge) {
+    openDialog(`Relationship ${edge.dependency_id}`, label(edge));
+    body.append(
+      article('Pathway', edge.pathway),
+      article('What the evidence supports', edge.evidence_status),
+      article('Where', edge.geography),
+      article('What to check next', edge.next_test),
+    );
+    appendSources(edge.evidence_ids);
     const navigation = node('div', '', 'evi-graph-dialog-links');
     for (const id of [edge.originating_pillar, ...edge.connected_pillars]) {
       navigation.append(button(`Open ${names.get(id)}`, () => openPillar(id)));
@@ -178,6 +227,16 @@
       ctx.lineTo(end.x - 9 * Math.cos(angle + 0.45), end.y - 9 * Math.sin(angle + 0.45));
       ctx.stroke();
     }
+    ctx.setLineDash([4, 6]);
+    for (const { parent, x, y } of monitoringPoints) {
+      ctx.strokeStyle = focusedPillar === parent.variable_id ? '#175e81' : '#94b5bf';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(parent.x, parent.y);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
   }
 
   function edgeAt(event) {
@@ -240,6 +299,19 @@
     buttons.set(edge.dependency_id, control);
     for (const event of ['pointerenter', 'focus']) control.addEventListener(event, () => highlightPath(edge.dependency_id));
     for (const event of ['pointerleave', 'blur']) control.addEventListener(event, () => highlightPath(null));
+    picker.append(control);
+  }
+  if (monitoringPoints.length) picker.append(node('h3', 'Proposed monitoring', 'evi-graph-monitor-heading'));
+  for (const { record, x, y } of monitoringPoints) {
+    const marker = button('', () => openMonitoring(record), 'evi-graph-node evi-graph-monitor');
+    marker.setAttribute('aria-label', `Proposed monitoring: ${record.name}`);
+    marker.title = record.name;
+    marker.style.left = `${100 * x / W}%`;
+    marker.style.top = `${100 * y / H}%`;
+    marker.append(node('span', record.node_id.slice(-2), 'evi-monitor-dot'));
+    stage.append(marker);
+    const control = button('', () => openMonitoring(record), 'evi-graph-path');
+    control.append(node('span', record.name), node('span', `◇ ${record.node_id.slice(-2)}`));
     picker.append(control);
   }
   new ResizeObserver(draw).observe(stage);
