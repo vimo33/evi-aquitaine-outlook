@@ -1,0 +1,110 @@
+.evi-graph {
+  --g-ink: #18352d;
+  --g-muted: #526a5f;
+  --g-line: #d7e1d8;
+  color: var(--g-ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+  border: 1px solid var(--g-line);
+  border-radius: .6rem;
+  overflow: hidden;
+  background: #fffefa;
+}
+.evi-graph-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 365px;
+  aspect-ratio: 860 / 530;
+  align-self: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #d9e4da 1px, transparent 1.2px) 0 0 / 21px 21px, #f7faf5;
+}
+.evi-graph-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.evi-graph-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--g-ink);
+  cursor: pointer;
+}
+.evi-graph-dot {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #e0b35c;
+  border: 2px solid #866531;
+  box-shadow: 0 0 0 4px #f7faf5db;
+}
+.evi-graph-node[data-concern="High"] .evi-graph-dot { background: #c66b59; border-color: #8d4337; }
+.evi-graph-node[data-concern="Critical"] .evi-graph-dot { background: #803f65; border-color: #51233d; }
+.evi-graph-node[data-concern="Low"] .evi-graph-dot { background: #85ad8d; border-color: #4b7555; }
+.evi-graph-node:is(:hover,:focus-visible) .evi-graph-dot { box-shadow: 0 0 0 5px #204c4350; }
+.evi-graph-label {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .08rem .34rem;
+  background: #f9fbf7f0;
+  border-radius: .2rem;
+  font-weight: 770;
+  font-size: .78rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.evi-graph-paths { padding: 1rem; border-left: 1px solid var(--g-line); }
+.evi-graph-paths h3 { font-size: 1rem; margin: 0 0 .6rem; }
+.evi-graph-path, .evi-graph-dialog-links button {
+  background: transparent;
+  color: var(--g-ink);
+  font: 600 .82rem/1.42 system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  border: 0;
+}
+.evi-graph-path { display: flex; justify-content: space-between; gap: .6rem; width: 100%; padding: .56rem .3rem; border-top: 1px solid var(--g-line); }
+.evi-graph-path:is(:hover,.is-highlighted), .evi-graph-dialog-links button:hover { background: #edf4eb; }
+.evi-graph-dialog {
+  position: fixed;
+  width: min(100% - 1.5rem, 40rem);
+  max-height: min(86dvh, 48rem);
+  overflow: auto;
+  background: #fffefa;
+  color: var(--g-ink);
+  border: 1px solid #abc3b2;
+  border-radius: .65rem;
+  padding: clamp(1.15rem, 4vw, 2.1rem);
+  box-shadow: 0 16px 70px #0a221f45;
+}
+.evi-graph-dialog::backdrop { background: #0d281dad; }
+.evi-graph-close { position: absolute; right: .75rem; top: .65rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--g-line); background: #f3f7ef; color: var(--g-ink); font: 1.35rem/1 system-ui, sans-serif; cursor: pointer; }
+.evi-graph-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .73rem; font-weight: 750; color: var(--g-muted); margin: 0 0 .5rem; }
+.evi-graph-dialog h2 { font: 400 clamp(1.7rem, 5vw, 2.7rem)/1.12 Georgia, serif; margin: 0 2rem 1rem 0; }
+.evi-graph-dialog h3 { font-size: .91rem; margin: 1rem 0 .25rem; }
+.evi-graph-field p, .evi-graph-overview { margin: 0; font-size: .94rem; }
+.evi-graph-ratings { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.evi-graph-ratings div { flex: 1; min-width: 6.3rem; padding: .55rem .75rem; background: #edf4eb; }
+.evi-graph-ratings dt { font-size: .74rem; color: var(--g-muted); }
+.evi-graph-ratings dd { margin: 0; font-weight: 740; }
+.evi-graph-sources { margin: .2rem 0 .8rem; padding-left: 1.2rem; font-size: .85rem; }
+.evi-graph-dialog-links { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .65rem; }
+.evi-graph-dialog-links button { border: 1px solid var(--g-line); padding: .35rem .5rem; border-radius: .25rem; }
+.evi-graph-pdf { display: inline-block; margin-top: .9rem; }
+
+@media (max-width: 900px) {
+  .evi-graph { grid-template-columns: minmax(0, 1fr); }
+  .evi-graph-paths { border-left: 0; border-top: 1px solid var(--g-line); }
+}
+@media (max-width: 520px) {
+  .evi-graph-stage { min-height: 275px; aspect-ratio: auto; }
+  .evi-graph-dot { width: calc(var(--size) * .63); height: calc(var(--size) * .63); }
+  .evi-graph-label { font-size: .65rem; top: 93%; }
+}
