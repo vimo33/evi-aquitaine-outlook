@@ -20,7 +20,6 @@ const points=[[69,12],[45,60],[61,78],[84,85],[87,42],[10,53],[28,16],[48,40],[2
 const two=i=>String(i+1).padStart(2,'0')
 const anchors=d=>[d.originating_pillar,...d.connected_pillars]
 $('markers').innerHTML=R.map(({name,id},i)=>`<button aria-label="${name}" style="left:${points[i][0]}%;top:${points[i][1]}%" data-id="${id}"><b>${two(i)}</b><span>${name}</span></button>`).join('')
-$('rows').innerHTML='<div><span>Pillar</span><span>Concern</span><span>Outlook</span><span>Confidence</span></div>'+R.map((r,i)=>`<a href="#${r.id}"><span>${two(i)} &nbsp; ${r.name} ↗</span>${EVMeasures.ratings(r,true)}</a>`).join('')
 function trace(ids){
  const xy=id=>points[R.indexOf(report(id))].map((t,j)=>t*(j?4:10))
  const [x,y]=xy(ids[0])
@@ -108,28 +107,12 @@ for(const b of filters.children)b.onclick=()=>showConnections(b.value)
 showConnections('');choose('fresh-water')
 
 
-const book=$('book')
-function route(){
-
- const [id,index]=location.hash.slice(1).split('/')
- const r=report(id)
- $('systems').hidden=!!r;book.hidden=!r
- if(!r||!$(id)||$(id).querySelectorAll("section h3").length<6){
- book.hidden=true; $("systems").hidden=false;
-
- if(['systems','contents','links'].includes(id))$(id).scrollIntoView({behavior:'instant'})
- return
- }
-
- choose(id)
- const ss=[...$(id).querySelectorAll('section')].slice(0,6)
- const i=/^[1-6]$/.test(index)?Number(index)-1:0
- const jump=(k,title)=>`<a href="#${id}/${k+1}" ${k===i?'aria-current="step"':''}>${title}</a>`
- book.innerHTML=`<div class="booktop"><a href="#systems">← Landscape</a><a href="#links">Explore connections</a><a href="#contents">All pillars</a></div>
- <div class="folio"><aside><small>Aquitaine · Provisional</small><h2>${r.name}</h2>${ss.map((s,j)=>jump(j,two(j)+' &nbsp; '+escapeText(s.querySelector('h3').textContent))).join('')}</aside>
- <article>${EVMeasures.ratings(r)}<small>Section ${i+1} of 6 &nbsp; / &nbsp; 14 December 2026</small>${ss[i].innerHTML}<div class="booktop">${i?jump(i-1,'← Previous'):'<a href="#systems">← Landscape</a>'}${i<5?jump(i+1,'Next · '+escapeText(ss[i+1].querySelector('h3').textContent)+' →'):'<a href="#contents">All assessments →</a>'}</div></article></div>`
- book.focus({preventScroll:true});scrollTo({top:0,behavior:'instant'})
+// Keep links from earlier previews working with the continuous report.
+function followSectionLink(){
+ const match=location.hash.match(/^#([a-z-]+)\/([1-6])$/)
+ if(!match)return
+ document.getElementById(match[1]+'-section-'+match[2])?.scrollIntoView({behavior:'instant'})
 }
-window.addEventListener('hashchange',route);route()
+window.addEventListener('hashchange',followSectionLink)
+window.addEventListener('load',followSectionLink,{once:true})
 })()
-

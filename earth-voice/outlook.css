@@ -1,5 +1,5 @@
 .reportView main{overflow-wrap:anywhere}
-.rintro,.folio{display:grid;grid-template-columns:1.12fr 1fr;gap:5vw;padding:35px var(--edge);align-items:center}
+.rintro{display:grid;grid-template-columns:1.12fr 1fr;gap:5vw;padding:35px var(--edge);align-items:center}
 .rintro{font-size:16px}
 .reportView h1{font-size:clamp(42px,5.35vw,88px);margin:14px 0 0}
 .reportView small{color:#914120}
@@ -13,30 +13,14 @@
 #markers button:is(:hover,[aria-pressed=true],:focus-visible) b{color:inherit}
 #threads{margin:0;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#ffda88;stroke-width:2.3;filter:drop-shadow(0 1px 2px #102322)}
 @media(prefers-reduced-motion:no-preference){#threads path{stroke-dasharray:1200;animation:draw 1.4s ease-out}@keyframes draw{from{stroke-dashoffset:1200}}}
-#focus h2,#book h2{font-size:clamp(38px,4vw,66px);margin:16px 0}
+#focus h2{font-size:clamp(38px,4vw,66px);margin:16px 0}
 .rating{font-size:15px;font-weight:650}
 .read{display:inline-block;background:var(--ink);color:white;border-radius:30px;text-decoration:none;padding:13px 22px;font-size:16px}
 .route button{padding:4px 0;text-decoration:underline;color:var(--hot);background:none}
 #focus .line{display:block;margin-top:10px}
-#book,#contents{padding:42px var(--edge) 90px}
-#rows>*{display:grid;grid-template-columns:2fr repeat(3,1fr);border-bottom:1px solid #2344;padding:15px 0;gap:8px;text-decoration:none}
-#rows a:hover,aside a:hover{color:var(--hot)}
-#rows div,.booktop,aside a{font-size:15px;font-weight:600}
-.booktop{display:flex;align-items:center;justify-content:space-between;gap:14px;border-block:1px solid #1234;padding:16px 0}
-.booktop select{margin:0;width:auto;max-width:100%;padding:7px}
-.folio{grid-template-columns:1fr 2fr;align-items:start;padding:46px 0}
-.folio aside{position:sticky;top:105px}
-.folio aside a{display:block;border-top:1px solid #1434;text-decoration:none;padding:12px 4px}
-.folio aside [aria-current]{color:var(--hot);border-color:currentColor}
-.folio article{max-width:66ch}
-.folio article strong{font:650 1em DM;letter-spacing:normal}
-.folio h3{margin:20px 0}
-.folio .booktop{margin-top:32px}
-#book:focus,#focus:focus{outline:none}
+
 @media(max-width:960px){
-.rintro,.folio{grid-template-columns:100%;gap:20px}
-.folio aside{position:static;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
-.folio aside :is(h2,small){grid-column:1/-1}
+.rintro{grid-template-columns:100%;gap:20px}
 #markers button{font-size:12px;padding:8px}
 #markers b{display:none}
 }
@@ -46,11 +30,6 @@
 #threads{display:none}
 #markers .related{color:var(--sun);outline:none}
 #markers button[aria-pressed=true]{outline:none}
-#rows>*{grid-template-columns:repeat(3,1fr);font-size:14px}
-#rows span:first-child{grid-column:1/-1;font-weight:650}
-#rows div span:first-child{display:none}
-#book{padding-top:15px}.booktop{flex-wrap:wrap;font-size:14px}.booktop select{width:100%;order:3}
-.folio{padding-top:20px}.folio aside a{font-size:13px;padding:8px 0}
 }
 
 
@@ -92,3 +71,30 @@
 }
 
 
+
+.report-intro{padding-block:clamp(34px,5vw,88px);background:#e6eee5}
+.report-intro h1{font-size:clamp(43px,6vw,100px);margin:8px 0 14px}
+.report-intro h2,.report-text>h2,.outlook-title h2{font:450 clamp(33px,3.5vw,60px)/1.03 News,Georgia,serif;margin:24px 0 16px}
+.report-status,.report-text>p{max-width:66ch}
+.report-status strong,.full-assessment strong{font:650 1em DM}
+.report-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-block:22px 37px}
+.report-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.report-highlights article{border-top:1px solid #123a3266;padding-top:12px}
+.report-highlights h3{font:450 clamp(24px,2.15vw,35px)/1.1 News;margin:0}
+.report-highlights p,.report-text p,.report-text li{line-height:1.65}
+.report-text{max-width:1120px;margin-inline:auto}
+.report-text nav ol{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0;margin:18px 0 36px}
+.report-text nav li{line-height:1.35;padding:5px 0}
+.report-text .full-assessment{border-top:1px solid #19473950;padding-block:32px;margin-block:10px 24px}
+.report-text .full-assessment h2{font:450 clamp(38px,4.6vw,64px)/1 News;margin:0 0 22px}
+.report-text .full-assessment h3{font:450 clamp(23px,2.5vw,34px)/1.2 News;margin:24px 0 8px}
+.report-text .full-assessment p{margin:8px 0 14px}
+.report-text .full-assessment ul{padding-inline-start:22px}
+.report-text .full-assessment li+li{margin-top:8px}
+.report-text .back-link{display:inline-block;margin-top:18px}
+#systems{border-top:1px solid #19473950}
+@media(max-width:720px){
+ .report-highlights{grid-template-columns:1fr;gap:18px}
+ .report-actions{margin-bottom:28px}
+ .report-text nav ol{gap:6px 16px}
+}

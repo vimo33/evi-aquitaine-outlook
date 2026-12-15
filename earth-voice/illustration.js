@@ -46,12 +46,7 @@
   residents(){all(':scope > g > g').forEach((g,i)=>motion(g,{opacity:[0,1]},2900,i*3150))},
   researchers(){paths.slice(0,17).forEach((p,i)=>trace(p,4900,i*92))},
   authorities(){draw(copper,4100);ripple(paths.slice(-11))},
-  support(){
-   const levels=all('.watermark')
-   draw(levels[0],1300);draw(all('.returning')[0],2400,1150)
-   draw(levels[1],1550,3450)
-   all('.stream').forEach((p,i)=>motion(p,{opacity:[.2,1,.42,1]},2350,i<8?i*115:3050+i*80))
-  },
+  support(){all('.funder-route').forEach((path,i)=>draw(path,1800,i===3?1450:i*170))},
   edition(){trace(paths[19],4700,850,false,true)},
   method(){paths.slice(0,23).forEach((p,i)=>{if(i!==11)motion(p,{opacity:[1,.23,.23,1]},6400)});trace(paths[11],5900)},
   standard(){draw(copper,6100)},
