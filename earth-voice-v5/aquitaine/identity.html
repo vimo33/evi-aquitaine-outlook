@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earth Voice · Tidal Pulse</title>
+<link href="home.css" rel="stylesheet"><link href="family.css" rel="stylesheet">
+<script defer src="pulse.js"></script><script defer src="compare.js"></script>
+<style>
+body{background:#f8f6ee;color:#043f3a;--edge:5vw}
+main{max-width:1560px;margin:auto;padding:30px var(--edge) 70px}
+.tools,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tools{padding-bottom:22px;border-bottom:1px solid #0c3c3938}
+.tools small{letter-spacing:.16em}
+button{cursor:pointer;font:500 14px DM;color:inherit;border:0;background:none;padding:9px 14px;border-radius:24px}
+button[aria-pressed=true]{background:#103c36;color:white}
+#variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:28px;gap:10px}
+#variants button{text-align:left;border-radius:0;padding:22px 1.7vw 30px;border-bottom:2px solid #0c3c3938}
+#variants small{margin-bottom:28px}
+#variants button[aria-pressed=true]{background:#e6eade;color:inherit;border-color:#b64c25}
+#variants .lock{font-size:min(3.72vw,62px)}
+#collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#collection a{display:flex;align-items:center;justify-content:center;padding:4.3vw 0;text-decoration:none;font-size:min(3.46vw,57px)}
+#collection a:first-child{background:#e1e7df}
+#collection a:nth-child(2){background:#0a302c}
+#collection a:nth-child(3){background:#10443e}
+#collection a:last-child{background:#eee6d7}
+.bar{margin:36px 0 16px}
+#views{display:flex;flex-wrap:wrap}
+iframe{display:block;width:100%;height:78svh;border:1px solid #223c382e;background:white}
+#motion{border:1px solid #12433355}
+@media(max-width:760px){
+#variants,#collection{grid-template-columns:1fr}
+#variants{gap:4px;margin:14px 0}
+#variants button{display:flex;align-items:center;gap:8px;padding:16px 10px;justify-content:space-between}
+#variants small{margin:0;font-size:10px;letter-spacing:.06em}
+#variants .lock{font-size:8vw}
+#collection a{font-size:6.9vw;padding:8vw 0}
+#views button{padding:8px}
+.tools{padding-bottom:12px}
+}
+</style></head>
+<body><main><div class="tools"><small>Tidal Pulse &nbsp; / &nbsp; Wordmark studies</small><button id="motion">Pause motion</button></div>
+<div id="variants" aria-label="Choose a wordmark"></div><div id="collection"></div>
+<div class="bar"><small>On the website</small><div id="views"></div><a id="open" class="line" href="map.html">Open page ↗</a></div>
+<iframe title="Live Earth Voice website preview" id="window" src="about:blank"></iframe>
+</main></body></html>
