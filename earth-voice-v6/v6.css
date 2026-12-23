@@ -307,3 +307,6 @@ footer .endnote .footprint{flex:1 0 100%;margin:0}
 .days .scale span{white-space:nowrap}
 body.v5 footer .social{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;padding:0;border:0}
 body.v5 footer .social :is(span,a){flex:none;width:auto;order:0;margin:0}
+
+/* Opening flight: the place name stays on one line on phones. */
+@media(max-width:700px){.locator{font-size:clamp(23px,7.2vw,31px)!important;right:7vw!important}}
