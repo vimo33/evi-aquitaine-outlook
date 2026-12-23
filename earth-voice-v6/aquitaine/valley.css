@@ -1,0 +1,62 @@
+.valley,.scene-note{display:none}
+.living .scenery img,.living .woodcut{display:none}
+.living .scenery .valley{display:block;width:100%;height:100%;position:absolute;inset:0}
+.living .panorama{overflow:hidden}
+.living .scene-note{display:flex;gap:12px;align-items:center;position:absolute;inset:auto 0 0;padding:18px 22px;background:linear-gradient(transparent,#092825 36%);font:500 16px/1.4 DM;color:#fff7df;z-index:3}
+.living .scene-note small{color:#ffcf86;font:650 11px DM;letter-spacing:.08em;white-space:nowrap}
+.living .scene-note button{font:600 13px DM;cursor:pointer;margin-left:auto;color:#fff7df;background:none;white-space:nowrap;border:1px solid #fff9;border-radius:32px;padding:7px 12px}
+.living .valley .event{opacity:0}
+.living .valley .event.awake{opacity:1}
+.living #threads{opacity:.76;stroke-width:2;filter:drop-shadow(0 1px 1px #4b301e)}
+.living .panorama.quiet #threads{visibility:hidden}
+.living .quiet #markers .related:not([aria-pressed=true]){outline:none}
+.living .valley .current{stroke-dasharray:92 34 12 40}
+.valley .route,.valley .breeze{stroke-dasharray:23 9}
+.valley .echo,.valley .heat{transform-box:fill-box;transform-origin:center}
+.valley .walker{offset-distance:37%}
+.valley .fish{offset-distance:58%}
+.valley .fish:nth-child(2){offset-distance:62%}
+.valley .fish:nth-child(3){offset-distance:53%}
+.valley .fish:nth-child(4){offset-distance:48%}
+@media(min-width:961px){
+ .living .spread .panorama{min-height:clamp(500px,43vw,1000px)}
+ .living #markers button{font-size:clamp(12px,.9vw,16px);padding:9px 13px}
+}
+@media(max-width:960px){
+ .living .scenery{aspect-ratio:1200/760}
+ .living .scene-note{position:relative;background:#103c34;font-size:15px;padding:13px 18px}
+ .living .scene-note small{display:none}
+ .living #threads{height:63.33vw}
+}
+@media(max-width:720px){
+ .living .scene-note button{display:none}
+ .living .scene-note{padding:12px 16px;font-size:14px}
+ .living .scene-note small{display:block;white-space:normal;flex:0 0 68px;font-size:10px}
+ .reportView .perspective button{padding-inline:12px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .living .valley .event{transition:opacity .45s}
+ .valley .highair,.valley .distant,.valley .nearfield,.valley .forewood{transition:transform .8s cubic-bezier(.2,.6,.3,1)}
+ .valley .highair{transform:translate(var(--dx),var(--dy))}
+ .valley .distant{transform:translate(calc(var(--dx)*.45),0)}
+ .valley .nearfield{transform:translate(calc(var(--dx)*-.48),calc(var(--dy)*-.38))}
+ .valley .forewood{transform:translate(calc(var(--dx)*-1.4),calc(var(--dy)*-1.2))}
+ .living .awake .heat,.living .awake .echo{animation:v-radiate 3s var(--delay,0s) ease-out 3}
+ .living .awake .current{animation:v-current 1.8s var(--delay) linear 5}
+ .living .awake .breeze{stroke-dasharray:230 90;animation:v-wind 2.5s var(--delay) linear 4}
+ .living .awake .surf{animation:v-tide 4s var(--delay) ease-in-out 3}
+ .living .awake .route{animation:v-trace 3s linear 3}
+ .living .awake .fish{animation:v-swim 8s var(--delay) linear 2}
+ .living .awake .walker{animation:v-walk 8s ease-in-out both}
+ .living .awake .furrow{animation:v-grow 4s var(--delay) ease-in-out 2}
+ .living .awake[data-event=marine]~.boat{animation:v-bob 4s ease-in-out 3}
+ @keyframes v-bob{50%{transform:translate(6px,-7px)}}
+ @keyframes v-tide{50%{transform:translate(26px,-11px);opacity:.23}}
+ @keyframes v-radiate{from{scale:.72;opacity:1}to{scale:1.54;opacity:0}}
+ @keyframes v-wind{to{stroke-dashoffset:-320}}
+ @keyframes v-trace{to{stroke-dashoffset:-352}}
+ @keyframes v-current{to{stroke-dashoffset:-356}}
+ @keyframes v-grow{0%{stroke-dasharray:0 460}70%,100%{stroke-dasharray:460 0}}
+ @keyframes v-swim{from{offset-distance:96%}to{offset-distance:12%}}
+ @keyframes v-walk{from{offset-distance:7%}to{offset-distance:92%}}
+}
