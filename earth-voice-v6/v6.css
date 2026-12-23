@@ -310,3 +310,11 @@ body.v5 footer .social :is(span,a){flex:none;width:auto;order:0;margin:0}
 
 /* Opening flight: the place name stays on one line on phones. */
 @media(max-width:700px){.locator{font-size:clamp(23px,7.2vw,31px)!important;right:7vw!important}}
+
+/* Where in France: a line-drawn map above the place name. */
+.scene .locator .where{position:static;inset:auto;display:block;background:none!important;width:clamp(124px,14vw,210px);height:auto;margin:0 0 24px;overflow:visible;fill:none;stroke-linejoin:round;filter:drop-shadow(0 1px 10px #001b18)}
+.where .fr{stroke:#faf9f2;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:var(--draw,0)}
+.where .aq{stroke:var(--sun);stroke-width:2;fill:var(--sun);fill-opacity:.3;opacity:var(--place,1)}
+.where .pin{fill:var(--sun);opacity:var(--place,1)}
+.where .halo{stroke:var(--sun);stroke-width:1.6;opacity:var(--place,1)}
+@media(max-height:560px){.scene .locator .where{width:92px;margin-bottom:12px}}
