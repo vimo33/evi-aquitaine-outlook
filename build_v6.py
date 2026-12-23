@@ -339,7 +339,7 @@ for slug, p in PAGES.items():
     doc.append(f'<h2>{escape(p["title"])} <span style="font-weight:normal">({kind} · {escape(p["question"])})</span></h2>')
     doc.append(f'<p><i>Purpose: {escape(p["brief"])}</i></p>')
     doc.extend(doc_section(s) for s in p['sections'])
-doc.append('<h2>Glossary</h2><ul>' + ''.join(f'<li><b>{escape(a)}</b>: {escape(b)}</li>' for a, b in c['GLOSSARY']) + '</ul>')
+doc.append('<h2>Glossary</h2><ul>' + ''.join(f'<li><b>{escape(plain(a))}</b>: {escape(plain(b))}</li>' for a, b in c['GLOSSARY']) + '</ul>')
 doc.append('<h2>Wording rules</h2><ul><li>IPBES and the TNFD “highlighted the need” for local knowledge; never write that they recommend or endorse Earth Voice.</li><li>Present early-signal examples as historical illustrations; the hypothesis is validated during the Proof of Concept.</li><li>State the independence rule wherever sponsorship is mentioned.</li><li>Label Aquitaine results as illustrative and pending scientific validation.</li><li>Do not name prospective sponsors or partners before disclosure is approved.</li><li>Write “nature-related risks” and “nature-risk management”.</li></ul>')
 doc.append('</body></html>')
 write(src/'earth-voice-v6-content.html', ''.join(doc))
