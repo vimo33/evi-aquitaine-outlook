@@ -22,6 +22,7 @@ def write(p, s): p.write_text(s, encoding='utf8')
 
 if site.exists(): rmtree(site)
 copytree(v4/'aquitaine', site/'aquitaine')
+copytree(src/'brand', site/'brand')   # brand guidelines: a standalone page with its own styles
 
 # Lighter images: the photographs and painted plates are served as WebP (made from the originals
 # with `ffmpeg -c:v libwebp -quality 72` for photographs and 58 for plates, kept in _v6/img).
@@ -50,7 +51,7 @@ footer_groups = {
     'Earth Voice': [('index.html', 'Home'), *nav],
     'What': [('index-hub.html', 'The Index'), ('forum.html', 'The Forum'), ('index-hub.html#poc', 'Proof of Concept'), ('aquitaine/index.html', 'Aquitaine pilot ↗'), ('index-hub.html#annual-report', 'Annual report')],
     'Take part': [('forum.html#joining', 'Join the Forum'), ('contribute.html', 'Share what you see'), ('join.html#member', 'Become a member'), ('join.html#sponsor', 'Become a sponsor'), ('join.html#contact', 'Contact')],
-    'More': [('news.html', 'News and events'), ('faq.html', 'FAQ'), ('mailto:contact@earthvoiceindex.org?subject=Newsletter', 'Newsletter ↗'), ('legal.html', 'Legal and privacy')],
+    'More': [('news.html', 'News and events'), ('faq.html', 'FAQ'), ('brand/index.html', 'Brand guidelines'), ('mailto:contact@earthvoiceindex.org?subject=Newsletter', 'Newsletter ↗'), ('legal.html', 'Legal and privacy')],
 }
 directory = ''.join(f'<section><small>{g}</small>{links(items)}</section>' for g, items in footer_groups.items())
 
