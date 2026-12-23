@@ -38,7 +38,7 @@
   for(const [attr,v] of Object.entries({x:x0,y:y0,width:w0,height:h0}))detail.setAttribute(attr,v)
   const caption=document.createElement('div')
   caption.className='locator'
-  caption.innerHTML='<small>Arcachon Bay &nbsp; / &nbsp; Eastern shore</small>Audenge, Gironde'
+  caption.innerHTML='<small>Arcachon Bay &nbsp; / &nbsp; Eastern shore</small>Audenge, Gironde, France'
   scene.append(caption)
   const paint=()=>{
    const W=scene.clientWidth,H=scene.clientHeight
